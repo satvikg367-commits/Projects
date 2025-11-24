@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Task Tracker</title>
+  <style>
+    body { font-family: Arial; }
+    li { cursor: pointer; }
+    .done { text-decoration: line-through; }
+  </style>
+</head>
+<body>
+  <h2>Task Tracker</h2>
+  <input id="taskInput" placeholder="Write task">
+  <button onclick="addTask()">Add</button>
+  <ul id="list"></ul>
+
+  <script>
+    function addTask() {
+      let t = document.getElementById("taskInput").value;
+      if (!t.trim()) return;
+      let li = document.createElement("li");
+      li.innerHTML = t;
+      li.onclick = () => li.classList.toggle("done");
+      document.getElementById("list").appendChild(li);
+      document.getElementById("taskInput").value = "";
+    }
+  </script>
+</body>
+</html>
